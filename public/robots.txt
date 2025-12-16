@@ -1,0 +1,12 @@
+# robots.txt for Evergreen Christmas Trees
+User-agent: *
+Allow: /
+
+# Disallow admin/api areas (if any)
+Disallow: /api/
+
+# Crawl-delay for courtesy
+Crawl-delay: 0
+
+# Sitemap location
+Sitemap: https://evergreen-christmas-trees.com/sitemap.xml

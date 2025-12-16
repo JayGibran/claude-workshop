@@ -1,0 +1,127 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Christmas Tree Shop Theme */
+  --background: #FFFAFA; /* Snow White */
+  --foreground: #333333; /* Charcoal */
+  --card: #FFFFFF;
+  --card-foreground: #333333;
+  --popover: #FFFFFF;
+  --popover-foreground: #333333;
+  --primary: #228B22; /* Forest Green */
+  --primary-foreground: #FFFAFA;
+  --secondary: #9B2335; /* Cranberry Red */
+  --secondary-foreground: #FFFAFA;
+  --muted: #f5f5f5;
+  --muted-foreground: #666666;
+  --accent: #D4AF37; /* Gold */
+  --accent-foreground: #333333;
+  --destructive: #9B2335;
+  --destructive-foreground: #FFFAFA;
+  --border: #D4AF37;
+  --input: #FFFFFF;
+  --ring: #228B22;
+  --radius: 0.5rem;
+  --font-inter: "Inter", sans-serif;
+  --font-jetbrains-mono: "JetBrains Mono", monospace;
+}
+
+.dark {
+  /* Christmas Tree Shop Theme - Dark Mode */
+  --background: #1a1a1a;
+  --foreground: #FFFAFA;
+  --card: #2a2a2a;
+  --card-foreground: #FFFAFA;
+  --popover: #2a2a2a;
+  --popover-foreground: #FFFAFA;
+  --primary: #228B22;
+  --primary-foreground: #FFFAFA;
+  --secondary: #9B2335;
+  --secondary-foreground: #FFFAFA;
+  --muted: #3a3a3a;
+  --muted-foreground: #999999;
+  --accent: #D4AF37;
+  --accent-foreground: #1a1a1a;
+  --destructive: #9B2335;
+  --destructive-foreground: #FFFAFA;
+  --border: #D4AF37;
+  --input: #2a2a2a;
+  --ring: #228B22;
+  --font-inter: "Inter", sans-serif;
+  --font-jetbrains-mono: "JetBrains Mono", monospace;
+}
+
+@theme inline {
+  /* Updated font variables to use new Inter and JetBrains Mono fonts */
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  /* Removed chart color mappings - chart component deleted */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  /* Removed sidebar color mappings - sidebar component deleted */
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Enhanced smooth transitions */
+  .smooth-transition {
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+  }
+
+  /* Optimize rendering performance for dropdowns and overlays */
+  .dropdown-content,
+  .dialog-content,
+  .popover-content {
+    transform: translateZ(0);
+    will-change: transform, opacity;
+  }
+}
+
+/* Add CSS for preventing content jump during state changes */
+@layer utilities {
+  .prevent-shift {
+    min-height: 100vh;
+    position: relative;
+  }
+  
+  .gpu-accelerate {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+  }
+}
